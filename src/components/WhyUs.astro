@@ -1,0 +1,24 @@
+---
+import type { UI } from '../i18n';
+import Icons from './Icons.astro';
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section class="section-alt" id="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t.why.eyebrow}</span>
+      <h2>{t.why.h2}</h2>
+      <p>{t.why.intro}</p>
+    </div>
+    <div class="grid grid-3">
+      {t.why.items.map((s) => (
+        <div class="card">
+          <div class="icon"><Icons name={s.icon} /></div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

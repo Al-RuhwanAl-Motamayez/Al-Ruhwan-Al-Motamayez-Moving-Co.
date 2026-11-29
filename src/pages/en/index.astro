@@ -1,0 +1,44 @@
+---
+import { ui } from '../../i18n';
+import Base from '../../components/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Services from '../../components/Services.astro';
+import WhyUs from '../../components/WhyUs.astro';
+import Areas from '../../components/Areas.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import About from '../../components/About.astro';
+import FAQ from '../../components/FAQ.astro';
+import Contact from '../../components/Contact.astro';
+import { DESTINATIONS } from '../../lib/destinations';
+
+const t = ui.en;
+const popularSlugs = ['riyadh', 'jeddah', 'makkah', 'madinah', 'khobar', 'jubail', 'uae', 'qatar'];
+const popular = popularSlugs.map((s) => DESTINATIONS.find((d) => d.slug === s)!);
+---
+<Base lang="en" t={t}>
+  <main>
+    <Hero t={t} />
+    <Services t={t} />
+    <WhyUs t={t} />
+    <Areas t={t} lang="en" />
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{t.nav.routes}</span>
+          <h2>Furniture Moving to Top Destinations</h2>
+          <p>Dedicated pages for every city and country — services, coverage and FAQs.</p>
+        </div>
+        <div class="chip-grid">
+          {popular.map((d) => <a class="chip" href={`/en/moving-to/${d.slug}/`}>{d.nameEn}</a>)}
+        </div>
+        <p style="text-align:center;margin-top:1.6rem">
+          <a class="btn btn-navy" href="/en/moving-to/">{t.footer.routes}</a>
+        </p>
+      </div>
+    </section>
+    <HowItWorks t={t} />
+    <About t={t} lang="en" />
+    <FAQ t={t} />
+    <Contact t={t} lang="en" />
+  </main>
+</Base>

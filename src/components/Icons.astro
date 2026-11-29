@@ -1,0 +1,39 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: cls = '' } = Astro.props;
+
+const map: Record<string, string> = {
+  home: 'lucide:home',
+  info: 'lucide:info',
+  phone: 'lucide:phone',
+  truck: 'lucide:truck',
+  globe: 'lucide:globe',
+  building: 'lucide:building-2',
+  crown: 'lucide:crown',
+  box: 'lucide:sofa',
+  archive: 'lucide:archive',
+  package: 'lucide:package',
+  tools: 'lucide:wrench',
+  crane: 'lucide:container',
+  shield: 'lucide:shield-check',
+  clock: 'lucide:clock',
+  map: 'lucide:map',
+  users: 'lucide:users',
+  tag: 'lucide:tag',
+  headset: 'lucide:headset',
+  whatsapp: 'simple-icons:whatsapp',
+  mail: 'lucide:mail',
+  pin: 'lucide:map-pin',
+  clockBig: 'lucide:alarm-clock',
+  send: 'lucide:send',
+  snapchat: 'simple-icons:snapchat',
+  tiktok: 'simple-icons:tiktok',
+};
+const iconName = map[name] ?? 'lucide:package';
+---
+<Icon name={iconName} class={`icon-svg${cls ? ' ' + cls : ''}`} aria-hidden="true" />

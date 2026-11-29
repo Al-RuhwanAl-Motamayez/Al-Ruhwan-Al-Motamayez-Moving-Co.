@@ -1,0 +1,19 @@
+---
+import type { UI } from '../i18n';
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section id="faq">
+  <div class="container" style="max-width:52rem">
+    <div class="section-head">
+      <span class="eyebrow">{t.faq.eyebrow}</span>
+      <h2>{t.faq.h2}</h2>
+    </div>
+    {t.faq.items.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

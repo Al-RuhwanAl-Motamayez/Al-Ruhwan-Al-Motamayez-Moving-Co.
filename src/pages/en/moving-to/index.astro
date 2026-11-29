@@ -1,0 +1,64 @@
+---
+import { ui } from '../../../i18n';
+import { SITE } from '../../../data';
+import Base from '../../../components/Base.astro';
+import Icons from '../../../components/Icons.astro';
+import { DESTINATIONS } from '../../../lib/destinations';
+
+const t = ui.en;
+const cities = DESTINATIONS.filter((d) => d.kind === 'city');
+const countries = DESTINATIONS.filter((d) => d.kind === 'country');
+const path = '/moving-to/';
+const base = SITE.domain.replace(/\/$/, '');
+
+const title = 'Furniture Moving from Dammam to All Cities & Countries | Al-Ruhwan Al-Motamayez';
+const description = 'Furniture moving from Dammam to all Saudi cities — Riyadh, Jeddah, Makkah, Madinah and more — and to Gulf states and Jordan. Packing, transport, assembly. Call 055 246 6534.';
+
+const extraJsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/en/` },
+    { '@type': 'ListItem', position: 2, name: 'Moving routes', item: `${base}/en${path}` },
+  ],
+}];
+---
+<Base lang="en" t={t} active="routes" path={path} title={title} description={description} extraJsonLd={extraJsonLd}>
+  <main>
+    <section class="hero" style="padding:3.5rem 0">
+      <div class="container">
+        <span class="hero-badge"><Icons name="truck" /> Available 24/7 — around the clock</span>
+        <h1>Furniture Moving from Dammam to Anywhere</h1>
+        <p class="sub">Choose your destination — we move furniture from Dammam to every city in Saudi Arabia and to the Gulf states and Jordan, with professional packing, safe transport and assembly.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={SITE.phoneTel}><Icons name="phone" /> Call Us Now</a>
+          <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><Icons name="whatsapp" /> Chat on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Local — Saudi Arabia</span>
+          <h2>Moving to Saudi Cities</h2>
+        </div>
+        <div class="chip-grid">
+          {cities.map((d) => <a class="chip" href={`/en/moving-to/${d.slug}/`}>{d.nameEn}</a>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">International</span>
+          <h2>Moving to Gulf States & Jordan</h2>
+        </div>
+        <div class="chip-grid">
+          {countries.map((d) => <a class="chip" href={`/en/moving-to/${d.slug}/`}>{d.nameEn}</a>)}
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

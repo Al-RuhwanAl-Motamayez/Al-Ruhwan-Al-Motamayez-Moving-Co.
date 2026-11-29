@@ -1,0 +1,84 @@
+---
+import { SITE } from '../data';
+import type { UI, Lang } from '../i18n';
+import Icons from './Icons.astro';
+interface Props { t: UI; lang: Lang }
+const { t, lang } = Astro.props;
+const isAr = lang === 'ar';
+---
+<section class="section-alt" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t.contact.eyebrow}</span>
+      <h2>{t.contact.h2}</h2>
+      <p>{t.contact.intro}</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <a class="contact-card" href={SITE.phoneTel}>
+          <span class="icon"><Icons name="phone" /></span>
+          <span><strong>{t.contact.phoneLabel}</strong>{SITE.phoneDisplay} — {t.contact.hoursLabel}: {isAr ? SITE.hoursAr : SITE.hoursEn}</span>
+        </a>
+        <a class="contact-card" href={SITE.whatsapp} target="_blank" rel="noopener">
+          <span class="icon"><Icons name="whatsapp" /></span>
+          <span><strong>{t.contact.whatsappLabel}</strong>wa.me/966552466534</span>
+        </a>
+        <a class="contact-card" href={`mailto:${SITE.email}`}>
+          <span class="icon"><Icons name="mail" /></span>
+          <span><strong>{t.contact.emailLabel}</strong>{SITE.email}</span>
+        </a>
+        <a class="contact-card" href={SITE.mapsUrl} target="_blank" rel="noopener">
+          <span class="icon"><Icons name="pin" /></span>
+          <span><strong>{t.contact.addressLabel}</strong>{isAr ? SITE.addressAr : SITE.addressEn} — {isAr ? 'افتح في خرائط Google' : 'Open in Google Maps'}</span>
+        </a>
+        <div class="contact-card">
+          <span class="icon"><Icons name="clockBig" /></span>
+          <span><strong>{t.contact.hoursLabel}</strong>{isAr ? SITE.hoursAr : SITE.hoursEn}</span>
+        </div>
+        <div class="contact-card">
+          <span class="icon"><Icons name="snapchat" /></span>
+          <span><strong>{t.contact.followUs}</strong>
+            <a href={SITE.snapchat} target="_blank" rel="noopener">Snapchat</a> ·
+            <a href={SITE.tiktok} target="_blank" rel="noopener">TikTok</a>
+          </span>
+        </div>
+      </div>
+
+      <form class="form-card" id="quote-form" novalidate>
+        <div class="form-grid">
+          <div><label for="f-name">{t.contact.name} *</label><input id="f-name" name="name" required /></div>
+          <div><label for="f-phone">{t.contact.phone} *</label><input id="f-phone" name="phone" type="tel" required /></div>
+          <div class="full"><label for="f-email">{t.contact.email}</label><input id="f-email" name="email" type="email" /></div>
+          <div>
+            <label for="f-move">{t.contact.moveType}</label>
+            <select id="f-move" name="moveType">
+              <option value="">—</option>
+              <option value="local">{t.contact.moveLocal}</option>
+              <option value="intl">{t.contact.moveIntl}</option>
+            </select>
+          </div>
+          <div><label for="f-from">{t.contact.fromCity}</label><input id="f-from" name="fromCity" /></div>
+          <div><label for="f-to">{t.contact.toCity}</label><input id="f-to" name="toCity" /></div>
+          <div>
+            <label>{t.contact.services}</label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="svc" value="packing" /> {t.contact.svcPacking}</label>
+              <label class="check"><input type="checkbox" name="svc" value="assembly" /> {t.contact.svcAssembly}</label>
+              <label class="check"><input type="checkbox" name="svc" value="storage" /> {t.contact.svcStorage}</label>
+              <label class="check"><input type="checkbox" name="svc" value="crane" /> {t.contact.svcCrane}</label>
+            </div>
+          </div>
+          <div><label for="f-date">{t.contact.date}</label><input id="f-date" name="date" type="date" /></div>
+          <div class="full"><label for="f-notes">{t.contact.notes}</label><textarea id="f-notes" name="notes" rows="3"></textarea></div>
+        </div>
+        <div class="honeypot" aria-hidden="true">
+          <label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <button class="btn btn-wa btn-block" type="submit" style="margin-top:1.4rem">
+          <Icons name="send" /> {t.contact.submit}
+        </button>
+        <p class="form-hint">{t.contact.submitHint}</p>
+      </form>
+    </div>
+  </div>
+</section>

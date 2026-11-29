@@ -1,0 +1,229 @@
+---
+import '../styles/global.css';
+import { SITE, LOCAL_CITIES_EN, LOCAL_CITIES_AR, INTL_COUNTRIES_EN, INTL_COUNTRIES_AR } from '../data';
+import type { UI, Lang } from '../i18n';
+import { DESTINATIONS } from '../lib/destinations';
+import Icons from './Icons.astro';
+
+interface Props {
+  lang: Lang;
+  t: UI;
+  active?: string;
+  /** subpage path like '/moving-to/riyadh/' — '' means homepage */
+  path?: string;
+  title?: string;
+  description?: string;
+  faqItems?: { q: string; a: string }[];
+  extraJsonLd?: object[];
+}
+const { lang, t, active = 'home', path = '', title, description, faqItems, extraJsonLd = [] } = Astro.props;
+const isAr = lang === 'ar';
+const base = SITE.domain.replace(/\/$/, '');
+const arUrl = `${base}${path || '/'}`;
+const enUrl = `${base}/en${path || '/'}`;
+const canonical = isAr ? arUrl : enUrl;
+const pageTitle = title ?? t.title;
+const pageDesc = description ?? t.description;
+
+const localCities = isAr ? LOCAL_CITIES_AR : LOCAL_CITIES_EN;
+const intlCountries = isAr ? INTL_COUNTRIES_AR : INTL_COUNTRIES_EN;
+const hubPath = isAr ? '/moving-to/' : '/en/moving-to/';
+const routePath = (s: string) => `${isAr ? '' : '/en'}/moving-to/${s}/`;
+const routeCities = DESTINATIONS.filter((d) => d.kind === 'city');
+const routeCountries = DESTINATIONS.filter((d) => d.kind === 'country');
+// On subpages (routes), #home/#about don't exist — point them at the homepage anchors
+const homeUrl = isAr ? '/' : '/en/';
+const isSub = path !== '';
+const isHub = path === '/moving-to/';
+const hasSections = !isSub || !isHub; // homepage & route detail pages have #services/#contact
+const hrefs = {
+  home: isSub ? homeUrl : '#home',
+  about: isSub ? `${homeUrl}#about` : '#about',
+  services: hasSections ? '#services' : `${homeUrl}#services`,
+  contact: hasSections ? '#contact' : `${homeUrl}#contact`,
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MovingCompany',
+  '@id': `${base}/#business`,
+  name: isAr ? SITE.nameAr : SITE.nameEn,
+  alternateName: isAr ? SITE.nameEn : SITE.nameAr,
+  url: canonical,
+  logo: `${base}/images/logo.png`,
+  image: `${base}/images/hero.jpeg`,
+  telephone: SITE.phoneIntl,
+  email: SITE.email,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: isAr ? 'شارع 31 (ب) رقم 2774، حي 6641' : '2774 31 (B) St, 6641',
+    addressLocality: 'Dammam',
+    addressRegion: 'Eastern Province',
+    postalCode: '32265',
+    addressCountry: 'SA',
+  },
+  geo: { '@type': 'GeoCoordinates', addressCountry: 'SA' },
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+    opens: '00:00', closes: '23:59',
+  }],
+  areaServed: [
+    ...localCities.map((c) => ({ '@type': 'City', name: c })),
+    ...intlCountries.map((c) => ({ '@type': 'Country', name: c })),
+  ],
+  sameAs: [SITE.snapchat, SITE.tiktok],
+  availableLanguage: ['ar', 'en'],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: (faqItems ?? t.faq.items).map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<!doctype html>
+<html lang={t.langAttr} dir={t.dir}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDesc} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="ar-SA" href={arUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={arUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.nameEn} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDesc} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${base}/images/hero.jpeg`} />
+  <meta property="og:locale" content={t.ogLocale} />
+  <meta property="og:locale:alternate" content={t.altLocale} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={pageDesc} />
+  <meta name="twitter:image" content={`${base}/images/hero.jpeg`} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  {extraJsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href={isAr ? '#home' : '#home'} class="brand" aria-label={SITE.nameEn}>
+        <img src="/images/logo.png" alt="Al-Ruhwan Al-Motamayez logo" width="65" height="52" />
+        <span class="brand-name">
+          {isAr ? 'الرهوان المتميز' : SITE.nameEn}
+          <small>{isAr ? 'لنقل العفش — الدمام' : 'Moving Co. — Dammam'}</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a class="nav-link" href={hrefs.home} class:list={[{ active: active === 'home' }]}>{t.nav.home}</a>
+        <a class="nav-link" href={hrefs.services} class:list={[{ active: active === 'services' }]}>{t.nav.services}</a>
+        <div class="nav-dropdown">
+          <a class="nav-link" href={hubPath} class:list={[{ active: active === 'routes' }]}>{t.nav.routes}</a>
+          <div class="dropdown">
+            <div class="dropdown-col">
+              <strong>{isAr ? 'مدن السعودية' : 'Saudi Cities'}</strong>
+              {routeCities.map((d) => <a href={routePath(d.slug)}>{isAr ? d.nameAr : d.nameEn}</a>)}
+            </div>
+            <div class="dropdown-col">
+              <strong>{isAr ? 'دولي' : 'International'}</strong>
+              {routeCountries.map((d) => <a href={routePath(d.slug)}>{isAr ? d.nameAr : d.nameEn}</a>)}
+            </div>
+          </div>
+        </div>
+        <a class="nav-link" href={hrefs.about} class:list={[{ active: active === 'about' }]}>{t.nav.about}</a>
+        <a class="nav-link" href={hrefs.contact} class:list={[{ active: active === 'contact' }]}>{t.nav.contact}</a>
+        <a class="lang-switch" href={isAr ? `/en${path || '/'}` : (path || '/')} hreflang={isAr ? 'en' : 'ar-SA'}>{t.nav.switchLang}</a>
+        <a class="btn btn-navy" href={SITE.phoneTel} style="padding:0.55rem 1.2rem;font-size:0.9rem">
+          <Icons name="phone" class="" />{t.nav.call}
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="/images/logo.png" alt="Al-Ruhwan Al-Motamayez logo" width="80" height="64" />
+          <p>{t.footer.tagline}</p>
+          <div class="social-row">
+            <a href={SITE.snapchat} target="_blank" rel="noopener" aria-label="Snapchat"><Icons name="snapchat" /></a>
+            <a href={SITE.tiktok} target="_blank" rel="noopener" aria-label="TikTok"><Icons name="tiktok" /></a>
+            <a href={SITE.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp"><Icons name="whatsapp" /></a>
+          </div>
+        </div>
+        <div>
+          <h4>{t.footer.quickLinks}</h4>
+          <ul>
+            <li><a href={hrefs.home}>{t.nav.home}</a></li>
+            <li><a href={hrefs.services}>{t.nav.services}</a></li>
+            <li><a href={hrefs.about}>{t.nav.about}</a></li>
+            <li><a href={hrefs.contact}>{t.nav.contact}</a></li>
+            <li><a href={isAr ? '/moving-to/' : '/en/moving-to/'}>{t.footer.routes}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{t.footer.servicesTitle}</h4>
+          <ul>
+            {t.services.items.slice(0, 5).map((s) => <li><a href={hrefs.services}>{s.title}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h4>{t.footer.contactTitle}</h4>
+          <ul>
+            <li><a href={SITE.phoneTel}>{SITE.phoneDisplay}</a></li>
+            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li>{isAr ? SITE.addressAr : SITE.addressEn}</li>
+            <li>{isAr ? SITE.hoursAr : SITE.hoursEn}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © {new Date().getFullYear()} {isAr ? SITE.nameAr : SITE.nameEn}. {t.footer.rights}. {t.footer.madeIn}.
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating">
+    <a class="fab fab-call" href={SITE.phoneTel} aria-label={t.floating.call} title={t.floating.call}>
+      <Icons name="phone" />
+    </a>
+    <a class="fab fab-wa" href={SITE.whatsapp} target="_blank" rel="noopener" aria-label={t.floating.whatsapp} title={t.floating.whatsapp}>
+      <Icons name="whatsapp" />
+    </a>
+    <a class="fab fab-snap" href={SITE.snapchat} target="_blank" rel="noopener" aria-label="Snapchat" title="Snapchat">
+      <Icons name="snapchat" />
+    </a>
+    <a class="fab fab-tt" href={SITE.tiktok} target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+      <Icons name="tiktok" />
+    </a>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile">
+    <span class="nav-indicator" aria-hidden="true"></span>
+    <a class="nav-item" href={hrefs.home} class:list={[{ active: active === 'home' }]}><Icons name="home" />{t.nav.home}</a>
+    <a class="nav-item" href={hrefs.about} class:list={[{ active: active === 'about' }]}><Icons name="info" />{t.nav.about}</a>
+    <a class="nav-item" href={hrefs.contact} class:list={[{ active: active === 'contact' }]}><Icons name="phone" />{t.nav.contact}</a>
+    <a class="nav-item" href={hrefs.services} class:list={[{ active: active === 'services' }]}><Icons name="truck" />{t.nav.services}</a>
+    <a class="nav-item" href={hubPath} class:list={[{ active: active === 'routes' }]}><Icons name="map" />{t.nav.routes}</a>
+  </nav>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

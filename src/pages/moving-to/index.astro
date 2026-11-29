@@ -1,0 +1,64 @@
+---
+import { ui } from '../../i18n';
+import { SITE } from '../../data';
+import Base from '../../components/Base.astro';
+import Icons from '../../components/Icons.astro';
+import { DESTINATIONS } from '../../lib/destinations';
+
+const t = ui.ar;
+const cities = DESTINATIONS.filter((d) => d.kind === 'city');
+const countries = DESTINATIONS.filter((d) => d.kind === 'country');
+const path = '/moving-to/';
+const base = SITE.domain.replace(/\/$/, '');
+
+const title = 'نقل عفش من الدمام إلى جميع المدن والدول | الرهوان المتميز';
+const description = 'نقل عفش من الدمام إلى جميع مدن السعودية — الرياض، جدة، مكة، المدينة وغيرها — وإلى دول الخليج والأردن. تغليف ونقل وفك وتركيب. اتصل 055 246 6534.';
+
+const extraJsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${base}/` },
+    { '@type': 'ListItem', position: 2, name: 'نقل عفش', item: `${base}${path}` },
+  ],
+}];
+---
+<Base lang="ar" t={t} active="routes" path={path} title={title} description={description} extraJsonLd={extraJsonLd}>
+  <main>
+    <section class="hero" style="padding:3.5rem 0">
+      <div class="container">
+        <span class="hero-badge"><Icons name="truck" /> خدمة متوفرة على مدار الساعة — 24/7</span>
+        <h1>نقل عفش من الدمام إلى كل مكان</h1>
+        <p class="sub">اختر وجهتك — ننقل العفش من الدمام إلى جميع مدن المملكة العربية السعودية ودول الخليج والأردن بتغليف احترافي ونقل آمن وفك وتركيب.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={SITE.phoneTel}><Icons name="phone" /> اتصل بنا الآن</a>
+          <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><Icons name="whatsapp" /> راسلنا واتساب</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">محلي — السعودية</span>
+          <h2>النقل إلى مدن المملكة</h2>
+        </div>
+        <div class="chip-grid">
+          {cities.map((d) => <a class="chip" href={`/moving-to/${d.slug}/`}>{d.nameAr}</a>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">دولي</span>
+          <h2>النقل إلى دول الخليج والأردن</h2>
+        </div>
+        <div class="chip-grid">
+          {countries.map((d) => <a class="chip" href={`/moving-to/${d.slug}/`}>{d.nameAr}</a>)}
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

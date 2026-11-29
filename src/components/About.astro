@@ -1,0 +1,31 @@
+---
+import { SITE } from '../data';
+import type { UI, Lang } from '../i18n';
+import Icons from './Icons.astro';
+interface Props { t: UI; lang: Lang }
+const { t, lang } = Astro.props;
+const imgs = [
+  { src: '/images/hero-1.jpeg', alt: '', wide: true },
+  { src: '/images/hero-2.jpeg', alt: '', wide: false },
+  { src: '/images/hero-3.jpeg', alt: '', wide: false },
+  { src: '/images/hero-4.jpeg', alt: '', wide: false },
+  { src: '/images/hero-5.jpeg', alt: '', wide: false },
+];
+---
+<section class="section-alt" id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <span class="eyebrow">{t.about.eyebrow}</span>
+      <h2 style="color:var(--navy);margin:0 0 1rem;font-size:clamp(1.7rem,3.5vw,2.2rem)">{t.about.h2}</h2>
+      <p>{t.about.p1}</p>
+      <p>{t.about.p2}</p>
+      <p>{t.about.p3}</p>
+      <a class="btn btn-primary" href="#contact"><Icons name="phone" /> {t.about.cta}</a>
+    </div>
+    <div class="about-gallery">
+      {imgs.map((img) => (
+        <img src={img.src} alt={t.about.galleryAlt} loading="lazy" class:list={[{ wide: img.wide }]} />
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import { SITE } from '../data';
+import type { UI } from '../i18n';
+import Icons from './Icons.astro';
+interface Props { t: UI }
+const { t } = Astro.props;
+---
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-badge"><Icons name="clock" /> {t.hero.badge}</span>
+      <h1>{t.hero.h1.split(' ').slice(0, -2).join(' ')} <span class="grad">{t.hero.h1.split(' ').slice(-2).join(' ')}</span></h1>
+      <p class="sub">{t.hero.sub}</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href={SITE.phoneTel}><Icons name="phone" /> {t.hero.ctaCall}</a>
+        <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><Icons name="whatsapp" /> {t.hero.ctaWhats}</a>
+        <a class="btn btn-outline" href="#contact" style="color:#fff;border-color:#fff">{t.hero.ctaQuote}</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>{t.hero.stat1n}</strong><span>{t.hero.stat1l}</span></div>
+        <div><strong>{t.hero.stat2n}</strong><span>{t.hero.stat2l}</span></div>
+        <div><strong>{t.hero.stat3n}</strong><span>{t.hero.stat3l}</span></div>
+      </div>
+    </div>
+    <img class="hero-img" src="/images/hero.jpeg" alt={t.hero.imgAlt} width="640" height="480" fetchpriority="high" />
+  </div>
+</section>
