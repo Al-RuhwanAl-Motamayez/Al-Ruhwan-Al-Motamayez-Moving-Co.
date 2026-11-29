@@ -12,7 +12,7 @@ export const SITE = {
   hoursAr: 'على مدار الساعة (24/7)',
   snapchat: 'https://www.snapchat.com/add/alruhwanmotayz',
   tiktok: 'https://www.tiktok.com/@alruhwanalmotamayez',
-  domain: 'https://www.alruhwanalmotamayez.com', // placeholder until domain chosen
+  domain: 'https://al-ruhwanalmotamayez.github.io/Al-Ruhwan-Al-Motamayez-Moving-Co.', // GitHub Pages URL
   mapsUrl: 'https://maps.app.goo.gl/QrkVEsBSvRg6NnCV7',
 } as const;
 

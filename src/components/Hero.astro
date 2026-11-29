@@ -2,6 +2,7 @@
 import { SITE } from '../data';
 import type { UI } from '../i18n';
 import Icons from './Icons.astro';
+import { u } from '../lib/url';
 interface Props { t: UI }
 const { t } = Astro.props;
 ---
@@ -22,6 +23,6 @@ const { t } = Astro.props;
         <div><strong>{t.hero.stat3n}</strong><span>{t.hero.stat3l}</span></div>
       </div>
     </div>
-    <img class="hero-img" src="/images/hero.jpeg" alt={t.hero.imgAlt} width="640" height="480" fetchpriority="high" />
+    <img class="hero-img" src={u('/images/hero.jpeg')} alt={t.hero.imgAlt} width="640" height="480" fetchpriority="high" />
   </div>
 </section>

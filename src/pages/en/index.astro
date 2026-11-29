@@ -10,6 +10,7 @@ import About from '../../components/About.astro';
 import FAQ from '../../components/FAQ.astro';
 import Contact from '../../components/Contact.astro';
 import { DESTINATIONS } from '../../lib/destinations';
+import { u } from '../../lib/url';
 
 const t = ui.en;
 const popularSlugs = ['riyadh', 'jeddah', 'makkah', 'madinah', 'khobar', 'jubail', 'uae', 'qatar'];
@@ -29,10 +30,10 @@ const popular = popularSlugs.map((s) => DESTINATIONS.find((d) => d.slug === s)!)
           <p>Dedicated pages for every city and country — services, coverage and FAQs.</p>
         </div>
         <div class="chip-grid">
-          {popular.map((d) => <a class="chip" href={`/en/moving-to/${d.slug}/`}>{d.nameEn}</a>)}
+          {popular.map((d) => <a class="chip" href={u(`/en/moving-to/${d.slug}/`)}>{d.nameEn}</a>)}
         </div>
         <p style="text-align:center;margin-top:1.6rem">
-          <a class="btn btn-navy" href="/en/moving-to/">{t.footer.routes}</a>
+          <a class="btn btn-navy" href={u('/en/moving-to/')}>{t.footer.routes}</a>
         </p>
       </div>
     </section>

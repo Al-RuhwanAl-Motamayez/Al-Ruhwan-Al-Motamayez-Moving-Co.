@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
 
 export default defineConfig({
-  site: 'https://www.alruhwanalmotamayez.com', // placeholder — update when domain is chosen
+  site: 'https://al-ruhwanalmotamayez.github.io',
+  base: '/Al-Ruhwan-Al-Motamayez-Moving-Co.',
   integrations: [icon(), sitemap()],
 });

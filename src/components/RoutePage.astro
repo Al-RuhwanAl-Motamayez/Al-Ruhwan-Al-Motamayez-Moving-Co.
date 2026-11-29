@@ -3,6 +3,7 @@ import { SITE } from '../data';
 import type { UI, Lang } from '../i18n';
 import { DESTINATIONS, type Dest, type RouteCopy } from '../lib/destinations';
 import Icons from './Icons.astro';
+import { u } from '../lib/url';
 
 interface Props {
   lang: Lang;
@@ -14,15 +15,16 @@ interface Props {
 const { lang, t, dest, copy, path } = Astro.props;
 const isAr = lang === 'ar';
 const others = DESTINATIONS.filter((d) => d.slug !== dest.slug);
-const hubPath = isAr ? '/moving-to/' : '/en/moving-to/';
-const otherPath = (s: string) => `${isAr ? '' : '/en'}/moving-to/${s}/`;
+const hubPath = u(isAr ? '/moving-to/' : '/en/moving-to/');
+const otherPath = (s: string) => u(`${isAr ? '' : '/en'}/moving-to/${s}/`);
+const homeHref = u(isAr ? '/' : '/en/');
 const name = isAr ? dest.nameAr : dest.nameEn;
 ---
 
 <section class="hero" style="padding:3.5rem 0">
   <div class="container">
     <nav class="breadcrumb" aria-label="breadcrumb" style="margin-bottom:1rem;font-size:0.9rem">
-      <a href={isAr ? '/' : '/en/'} style="color:#9db4e8">{t.nav.home}</a>
+      <a href={homeHref} style="color:#9db4e8">{t.nav.home}</a>
       <span style="color:#9db4e8"> / </span>
       <a href={hubPath} style="color:#9db4e8">{copy.hubLabel}</a>
       <span style="color:#9db4e8"> / </span>

@@ -4,6 +4,7 @@ import { SITE } from '../../../data';
 import Base from '../../../components/Base.astro';
 import Icons from '../../../components/Icons.astro';
 import { DESTINATIONS } from '../../../lib/destinations';
+import { u } from '../../../lib/url';
 
 const t = ui.en;
 const cities = DESTINATIONS.filter((d) => d.kind === 'city');
@@ -44,7 +45,7 @@ const extraJsonLd = [{
           <h2>Moving to Saudi Cities</h2>
         </div>
         <div class="chip-grid">
-          {cities.map((d) => <a class="chip" href={`/en/moving-to/${d.slug}/`}>{d.nameEn}</a>)}
+          {cities.map((d) => <a class="chip" href={u(`/en/moving-to/${d.slug}/`)}>{d.nameEn}</a>)}
         </div>
       </div>
     </section>
@@ -56,7 +57,7 @@ const extraJsonLd = [{
           <h2>Moving to Gulf States & Jordan</h2>
         </div>
         <div class="chip-grid">
-          {countries.map((d) => <a class="chip" href={`/en/moving-to/${d.slug}/`}>{d.nameEn}</a>)}
+          {countries.map((d) => <a class="chip" href={u(`/en/moving-to/${d.slug}/`)}>{d.nameEn}</a>)}
         </div>
       </div>
     </section>

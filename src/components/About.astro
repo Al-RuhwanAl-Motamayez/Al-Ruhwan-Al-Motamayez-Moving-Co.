@@ -2,14 +2,15 @@
 import { SITE } from '../data';
 import type { UI, Lang } from '../i18n';
 import Icons from './Icons.astro';
+import { u } from '../lib/url';
 interface Props { t: UI; lang: Lang }
 const { t, lang } = Astro.props;
 const imgs = [
-  { src: '/images/hero-1.jpeg', alt: '', wide: true },
-  { src: '/images/hero-2.jpeg', alt: '', wide: false },
-  { src: '/images/hero-3.jpeg', alt: '', wide: false },
-  { src: '/images/hero-4.jpeg', alt: '', wide: false },
-  { src: '/images/hero-5.jpeg', alt: '', wide: false },
+  { src: u('/images/hero-1.jpeg'), alt: '', wide: true },
+  { src: u('/images/hero-2.jpeg'), alt: '', wide: false },
+  { src: u('/images/hero-3.jpeg'), alt: '', wide: false },
+  { src: u('/images/hero-4.jpeg'), alt: '', wide: false },
+  { src: u('/images/hero-5.jpeg'), alt: '', wide: false },
 ];
 ---
 <section class="section-alt" id="about">
