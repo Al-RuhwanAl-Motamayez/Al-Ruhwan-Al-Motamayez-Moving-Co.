@@ -465,7 +465,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
     box-shadow: none;
   }
   .hero + section { padding-top: 2.5rem; }
-  .topnav .nav-link, .topnav .lang-switch, .topnav .btn-navy, .nav-dropdown { display: none; }
+  .topnav .nav-link, .topnav .btn-navy, .nav-dropdown { display: none; }
+  .topnav .lang-switch { padding: 0.3rem 0.8rem; font-size: 0.8rem; }
   .nav-dropdown .dropdown { display: none !important; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .form-grid { grid-template-columns: 1fr; }
