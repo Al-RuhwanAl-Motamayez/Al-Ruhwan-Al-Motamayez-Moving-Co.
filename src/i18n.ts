@@ -108,6 +108,7 @@ export const ui = {
         { q: 'هل توفرون خدمة الرفع بالكرين؟', a: 'نعم، نوفر خدمة الرفع بالكرين للأثاث الثقيل والأجهزة الكبيرة التي يتعذر نقلها بالطرق العادية.' },
         { q: 'هل توفرون تخزين للأثاث؟', a: 'نعم، نوفر مستودعات آمنة لتخزين الأثاث والأغراض المنزلية لفترات قصيرة أو طويلة.' },
         { q: 'كيف أحجز خدمة النقل؟', a: 'بسيطة: اتصل على 055 246 6534 أو راسلنا واتساب، أخبرنا بمدينتك ووجهتك والتاريخ المناسب، وسنرتب كل شيء لك.' },
+        { q: 'شركه نقل عفش موثوقة — كيف أختار الشركة المناسبة؟', a: 'ابحث عن شركة تقدم عرض سعر واضح قبل الحجز، وتوضح خدمات التغليف والفك والتركيب، وتعمل على مدار الساعة. الرهوان المتميز يجمع هذه المعايير مع فريق متخصص ومعدات مناسبة لكل شحنة.' },
       ],
     },
     contact: {
@@ -157,9 +158,9 @@ export const ui = {
     dir: 'ltr' as const,
     langAttr: 'en',
     locale: 'en-US',
-    title: 'Al-Ruhwan Al-Motamayez Moving Co. | Furniture Movers in Dammam',
+    title: 'Furniture Movers in Dammam | Al-Ruhwan Al-Motamayez',
     description:
-      'Al-Ruhwan Al-Motamayez Moving Co. — furniture movers in Dammam, Saudi Arabia. Local and international moves across Saudi Arabia, Gulf states and Jordan. Packing, assembly, crane lifting. Call 055 246 6534',
+      'Furniture moving company in Dammam, Saudi Arabia. Local and international moves with packing and assembly. Call 055 246 6534 for a free quote.',
     ogLocale: 'en_US',
     altLocale: 'ar_SA',
     otherLocalePath: '/',

@@ -16,8 +16,9 @@ interface Props {
   description?: string;
   faqItems?: { q: string; a: string }[];
   extraJsonLd?: object[];
+  areaServed?: Record<string, unknown>[];
 }
-const { lang, t, active = 'home', path = '', title, description, faqItems, extraJsonLd = [] } = Astro.props;
+const { lang, t, active = 'home', path = '', title, description, faqItems, extraJsonLd = [], areaServed } = Astro.props;
 const isAr = lang === 'ar';
 const base = SITE.domain.replace(/\/$/, '');
 const arUrl = `${base}${path || '/'}`;
@@ -29,20 +30,25 @@ const pageDesc = description ?? t.description;
 const localCities = isAr ? LOCAL_CITIES_AR : LOCAL_CITIES_EN;
 const intlCountries = isAr ? INTL_COUNTRIES_AR : INTL_COUNTRIES_EN;
 const hubPath = u(isAr ? '/moving-to/' : '/en/moving-to/');
+const servicesPath = u(isAr ? '/services/' : '/en/services/');
+const contactPath = u(isAr ? '/contact/' : '/en/contact/');
 const routePath = (s: string) => u(`${isAr ? '' : '/en'}/moving-to/${s}/`);
 const routeCities = DESTINATIONS.filter((d) => d.kind === 'city');
 const routeCountries = DESTINATIONS.filter((d) => d.kind === 'country');
 // On subpages (routes), #home/#about don't exist — point them at the homepage anchors
 const homeUrl = u(isAr ? '/' : '/en/');
 const isSub = path !== '';
-const isHub = path === '/moving-to/';
-const hasSections = !isSub || !isHub; // homepage & route detail pages have #services/#contact
 const hrefs = {
   home: isSub ? homeUrl : '#home',
   about: isSub ? `${homeUrl}#about` : '#about',
-  services: hasSections ? '#services' : `${homeUrl}#services`,
-  contact: hasSections ? '#contact' : `${homeUrl}#contact`,
+  services: servicesPath,
+  contact: contactPath,
 };
+
+const servedArea = areaServed ?? [
+  ...localCities.map((c) => ({ '@type': 'City', name: c })),
+  ...intlCountries.map((c) => ({ '@type': 'Country', name: c })),
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -50,9 +56,9 @@ const jsonLd = {
   '@id': `${base}/#business`,
   name: isAr ? SITE.nameAr : SITE.nameEn,
   alternateName: isAr ? SITE.nameEn : SITE.nameAr,
-  url: canonical,
-  logo: `${base}/images/logo.png`,
-  image: `${base}/images/hero.jpeg`,
+  url: `${base}/`,
+  logo: `${base}/images/logo.webp`,
+  image: `${base}/images/hero.webp`,
   telephone: SITE.phoneIntl,
   email: SITE.email,
   priceRange: '$$',
@@ -70,23 +76,29 @@ const jsonLd = {
     dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
     opens: '00:00', closes: '23:59',
   }],
-  areaServed: [
-    ...localCities.map((c) => ({ '@type': 'City', name: c })),
-    ...intlCountries.map((c) => ({ '@type': 'Country', name: c })),
-  ],
+  areaServed: servedArea,
+  knowsLanguage: ['ar', 'en'],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: SITE.phoneIntl,
+    email: SITE.email,
+    availableLanguage: ['Arabic', 'English'],
+  },
   sameAs: [SITE.snapchat, SITE.tiktok],
-  availableLanguage: ['ar', 'en'],
 };
 
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: (faqItems ?? t.faq.items).map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+const faqLd = faqItems
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : null;
 ---
 <!doctype html>
 <html lang={t.langAttr} dir={t.dir}>
@@ -125,26 +137,26 @@ const faqLd = {
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={pageDesc} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={`${base}/images/hero.jpeg`} />
+  <meta property="og:image" content={`${base}/images/hero.webp`} />
   <meta property="og:locale" content={t.ogLocale} />
   <meta property="og:locale:alternate" content={t.altLocale} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={pageDesc} />
-  <meta name="twitter:image" content={`${base}/images/hero.jpeg`} />
+  <meta name="twitter:image" content={`${base}/images/hero.webp`} />
   <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
   {extraJsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <a href={hrefs.home} class="brand" aria-label={SITE.nameEn}>
-        <img src={u('/images/logo.png')} alt="Al-Ruhwan Al-Motamayez logo" width="65" height="52" />
+        <img src={u('/images/logo.webp')} alt="Al-Ruhwan Al-Motamayez logo" title="Al-Ruhwan Al-Motamayez" width="65" height="52" />
         <span class="brand-name">
           {isAr ? 'الرهوان المتميز' : SITE.nameEn}
           <small>{isAr ? 'لنقل العفش — الدمام' : 'Moving Co. — Dammam'}</small>
@@ -182,7 +194,7 @@ const faqLd = {
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img class="footer-logo" src={u('/images/logo.png')} alt="Al-Ruhwan Al-Motamayez logo" width="80" height="64" />
+          <img class="footer-logo" src={u('/images/logo.webp')} alt="Al-Ruhwan Al-Motamayez logo" title="Al-Ruhwan Al-Motamayez" width="80" height="64" />
           <p>{t.footer.tagline}</p>
           <div class="social-row">
             <a href={SITE.snapchat} target="_blank" rel="noopener" aria-label="Snapchat"><Icons name="snapchat" /></a>
