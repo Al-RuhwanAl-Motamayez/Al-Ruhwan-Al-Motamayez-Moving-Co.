@@ -15,6 +15,18 @@ const base = SITE.domain.replace(/\/$/, '');
 const title = 'نقل عفش من الدمام إلى جميع المدن والدول | الرهوان المتميز';
 const description = 'نقل عفش من الدمام إلى جميع مدن السعودية — الرياض، جدة، مكة، المدينة وغيرها — وإلى دول الخليج والأردن. تغليف ونقل وفك وتركيب. اتصل 055 246 6534.';
 
+const featured = [
+  { slug: 'dammam', name: 'الدمام', desc: 'مقرنا الرئيسي — تغطية يومية لجميع أحياء المنطقة الشرقية ونقل بين المدن.' },
+  { slug: 'khobar', name: 'الخبر', desc: 'نقل يومي بين الخبر والدمام والظهران للشقق والفلل والمكاتب.' },
+  { slug: 'qatif', name: 'القطيف', desc: 'خدمة سريعة للقطيف وصفوى وسيهات مع انتقالات إلى الجبيل.' },
+  { slug: 'jubail', name: 'الجبيل', desc: 'نقل للمناطق السكنية والصناعية في الجبيل وشركاتها.' },
+  { slug: 'al-ahsa', name: 'الأحساء', desc: 'تغطية للهفوف والمبرز والمدن القريبة في منطقة الواحة.' },
+  { slug: 'yanbu', name: 'ينبع', desc: 'نقل بين المدينة الصناعية والأحياء السكنية في ينبع.' },
+  { slug: 'riyadh', name: 'الرياض', desc: 'رحلات يومية بين الرياض والمدن الرئيسية في المملكة.' },
+  { slug: 'jeddah', name: 'جدة', desc: 'تغطية شمال وجنوب جدة والانتقالات إلى مكة والمدينة.' },
+  { slug: 'makkah', name: 'مكة المكرمة', desc: 'خدمة نقل محترفة داخل مكة وربطها بجدة والطائف.' },
+];
+
 const extraJsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -42,10 +54,19 @@ const extraJsonLd = [{
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">محلي — السعودية</span>
-          <h2>النقل إلى مدن المملكة</h2>
+          <h2>شركات نقل عفش حسب المدينة</h2>
+          <p>قارن خدماتنا في كل مدينة — كل صفحة تشرح التغطية والخدمات والأسئلة الشائعة لمدينتها.</p>
         </div>
-        <div class="chip-grid">
-          {cities.map((d) => <a class="chip" href={u(`/moving-to/${d.slug}/`)}>{d.nameAr}</a>)}
+        <div class="grid grid-3">
+          {featured.map((c) => (
+            <a class="card" href={u(`/moving-to/${c.slug}/`)} style="text-decoration:none;color:inherit">
+              <h3>{c.name}</h3>
+              <p>{c.desc}</p>
+            </a>
+          ))}
+        </div>
+        <div class="chip-grid" style="margin-top:1.6rem">
+          {cities.filter((d) => !featured.some((f) => f.slug === d.slug)).map((d) => <a class="chip" href={u(`/moving-to/${d.slug}/`)}>{d.nameAr}</a>)}
         </div>
       </div>
     </section>

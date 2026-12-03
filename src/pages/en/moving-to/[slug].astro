@@ -1,9 +1,10 @@
 ---
 import { ui } from '../../../i18n';
-import { SITE } from '../../../data';
 import Base from '../../../components/Base.astro';
 import RoutePage from '../../../components/RoutePage.astro';
 import { DESTINATIONS, routeCopy } from '../../../lib/destinations';
+import { cityProfile } from '../../../lib/cityContent';
+import { breadcrumbJsonLd, serviceJsonLd } from '../../../lib/schema';
 
 export function getStaticPaths() {
   return DESTINATIONS.map((d) => ({ params: { slug: d.slug }, props: { dest: d } }));
@@ -11,36 +12,43 @@ export function getStaticPaths() {
 
 const { dest } = Astro.props;
 const t = ui.en;
-const copy = routeCopy('en', dest);
+const profile = cityProfile(dest.slug) ?? null;
+const pc = profile?.en ?? null;
+const baseCopy = routeCopy('en', dest);
+const copy = pc
+  ? {
+      ...baseCopy,
+      title: pc.title,
+      description: pc.description,
+      h1: pc.h1,
+      sub: pc.sub,
+      intro: pc.intro,
+      faq: pc.faq,
+    }
+  : baseCopy;
 const path = `/moving-to/${dest.slug}/`;
-const base = SITE.domain.replace(/\/$/, '');
 const name = dest.nameEn;
+const areaServed = dest.kind === 'country'
+  ? { '@type': 'Country', name }
+  : { '@type': 'City', name };
 
 const extraJsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/en/` },
-      { '@type': 'ListItem', position: 2, name: copy.hubLabel, item: `${base}/en/moving-to/` },
-      { '@type': 'ListItem', position: 3, name, item: `${base}/en${path}` },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: copy.hubLabel, path: '/moving-to/' },
+    { name, path },
+  ], 'en'),
+  serviceJsonLd({
     name: copy.h1,
     description: copy.description,
-    provider: { '@id': `${base}/#business` },
-    areaServed: dest.kind === 'country'
-      ? { '@type': 'Country', name }
-      : { '@type': 'City', name },
-    url: `${base}/en${path}`,
-  },
+    path,
+    lang: 'en',
+    areaServed,
+  }),
 ];
 ---
-<Base lang="en" t={t} active="routes" path={path} title={copy.title} description={copy.description} faqItems={copy.faq} extraJsonLd={extraJsonLd}>
+<Base lang="en" t={t} active="routes" path={path} title={copy.title} description={copy.description} faqItems={copy.faq} extraJsonLd={extraJsonLd} areaServed={[areaServed]}>
   <main>
-    <RoutePage lang="en" t={t} dest={dest} copy={copy} path={path} />
+    <RoutePage lang="en" t={t} dest={dest} copy={copy} path={path} city={profile ? { profile, content: pc! } : null} />
   </main>
 </Base>

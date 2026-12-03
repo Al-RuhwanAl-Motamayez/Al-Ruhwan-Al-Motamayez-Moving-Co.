@@ -9,25 +9,63 @@ import HowItWorks from '../components/HowItWorks.astro';
 import About from '../components/About.astro';
 import FAQ from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
+import ServiceLinks from '../components/ServiceLinks.astro';
 import { DESTINATIONS } from '../lib/destinations';
+import { websiteJsonLd } from '../lib/schema';
 import { u } from '../lib/url';
 
 const t = ui.ar;
-const popularSlugs = ['riyadh', 'jeddah', 'makkah', 'madinah', 'khobar', 'jubail', 'uae', 'qatar'];
+const popularSlugs = ['dammam', 'khobar', 'qatif', 'jubail', 'al-ahsa', 'yanbu', 'riyadh', 'jeddah', 'makkah'];
 const popular = popularSlugs.map((s) => DESTINATIONS.find((d) => d.slug === s)!);
 ---
-<Base lang="ar" t={t}>
+<Base lang="ar" t={t} faqItems={t.faq.items} extraJsonLd={[websiteJsonLd('ar')]}>
   <main>
     <Hero t={t} />
     <Services t={t} />
+    <ServiceLinks lang="ar" />
+    <section class="section-alt">
+      <div class="container" style="max-width:56rem">
+        <div class="section-head" style="text-align:start;margin-bottom:1.6rem">
+          <span class="eyebrow">عن الشركة</span>
+          <h2 style="color:var(--navy)">شركة نقل عفش في الدمام تخدم المملكة والخليج</h2>
+        </div>
+        <p style="color:var(--muted)">
+          الرهوان المتميز شركة نقل عفش مقرها الدمام، ونعمل على مدار الساعة لنقل الأثاث والمنازل والمكاتب داخل السعودية ودول الخليج والأردن. سواء كنت تبحث عن نقل عفش داخل نفس الحي أو بين مدينتين بعيدتين، ففريقنا يغطي الشحنة بالتغليف والتحميل والنقل والتسليم في موعد واحد واضح.
+        </p>
+        <p style="color:var(--muted)">
+          نحن شركة نقل عفش تتعامل مع كل أنواع الشحنات: شقق من غرفة نوم إلى فلل كاملة، مكاتب شركات، محلات تجارية، وأثاث الدور القديم الذي يحتاج فكاً وتركيباً. نراجع حجم الشحنة قبل الموعد، ونقترح المركبة والعمال المناسبين حتى لا تدفع كلفة أكبر من حاجتك.
+        </p>
+        <p style="color:var(--muted)">
+          من أهم ما يميزنا سرعة الاستجابة: اتصل أو راسل واتساب بوصف مختصر لطلبك، وسنرد بعرض سعر مجاني خلال وقت قصير. نعمل في الدمام والخبر والجبيل والأحساء والرياض وجدة ومكة، وننقل أيضاً إلى قطر والإمارات والكويت والبحرين وعُمان والأردن.
+        </p>
+        <p style="color:var(--muted)">
+          إذا كان نقلك يتضمن أثاثاً ثميناً أو أجهزة كبيرة أو مبنى مرتفعاً بدون مصعد، أخبرنا بذلك مسبقاً. هذا يساعدنا على إحضار العمالة والأدوات المناسبة مثل الكرين أو الرفع اليدوي، وتنفيذ العملية بأمان تام دون خدوش أو تأخير.
+        </p>
+        <p style="color:var(--muted)">
+          نقدم أيضاً خدمات مكملة لكل نقلة: تخزين الأثاث والأغراض في مستودعات آمنة، رفع الأثاث الثقيل بالكرين، ونقل المكاتب مع خطط لتقليل وقت التوقف عن العمل. إذا لم تكن متأكداً من الخدمة التي تناسبك، راسلنا واتساب بوصف مختصر وسنرشح لك الخطة الأنسب بدون أي التزام.
+        </p>
+        <p style="color:var(--muted)">
+          ثقتنا مبنية على سنوات من النقل اليومي داخل المنطقة الشرقية والمدن الرئيسية. كل نقلة ننفذها تمر بنفس المعايير: تغليف منظم، تحميل آمن، وتحديثات واضحة قبل كل مرحلة حتى تعرف بالضبط أين شحنتك في كل لحظة.
+        </p>
+        <p style="color:var(--muted)">
+          سواء كنت تنتقل إلى شقة جديدة في نفس المدينة، أو إلى بيت في مدينة أخرى، أو إلى دولة مجاورة، فريقنا يتعامل مع طلبك بنفس الاحترافية. نغطي جميع مدن السعودية الرئيسية وننقل أيضاً إلى دول الخليج والأردن حسب الجدول المتاح.
+        </p>
+        <p style="color:var(--muted)">
+          احجز نقلك اليوم: اتصل على الرقم الموضح أو راسلنا واتساب بوصف مختصر لطلبك، وسنرسل لك عرض سعر مجاني واضح قبل أي التزام. نحن متاحون على مدار الساعة لمساعدتك في أي وقت، سواء كان نقلك صغيراً أو كبيراً.
+        </p>
+        <p style="color:var(--muted)">
+          قبل يوم النقل تأكد من تجهيز المكان الجديد: تنظيف الغرف، وتخصيص مكان لكل قطعة كبيرة، وطلب الإجازات إن لزم. فريقنا يصل في الموعد المتفق عليه مع العمالة والأدوات الكافية، ويبدأ بالفك والتغليف ثم التحميل المنظم حتى لا تضيع وقتاً ثميناً.
+        </p>
+      </div>
+    </section>
     <WhyUs t={t} />
     <Areas t={t} lang="ar" />
     <section>
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">{t.nav.routes}</span>
-          <h2>نقل عفش إلى أبرز الوجهات</h2>
-          <p>صفحات مخصصة لكل مدينة ودولة — خدمات ونطاق تغطية وأسئلة شائعة.</p>
+          <h2>نقل عفش إلى أهم مدن السعودية</h2>
+          <p>صفحات مخصصة لكل مدينة — خدمات ونطاق تغطية وأسئلة شائعة لمدن الطلب الأعلى.</p>
         </div>
         <div class="chip-grid">
           {popular.map((d) => <a class="chip" href={u(`/moving-to/${d.slug}/`)}>{d.nameAr}</a>)}

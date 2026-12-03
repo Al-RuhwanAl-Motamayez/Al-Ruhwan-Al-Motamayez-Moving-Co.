@@ -1,0 +1,74 @@
+---
+import { ui } from '../../i18n';
+import { SITE } from '../../data';
+import Base from '../../components/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Icons from '../../components/Icons.astro';
+import { servicePages } from '../../lib/serviceContent';
+import { breadcrumbJsonLd } from '../../lib/schema';
+import { u } from '../../lib/url';
+
+const t = ui.ar;
+const path = '/services/';
+const title = 'خدمات نقل العفش | تغليف ونقل وتركيب';
+const description = 'خدمات نقل العفش في الدمام: نقل اثاث، كراتين وتغليف، سيارات نقل، فك وتركيب، تخزين ورفع كرين. اطلب عرض سعر مجاني 24/7.';
+
+const services = Object.values(servicePages).map((s) => ({ slug: s.ar.slug, copy: s.ar }));
+const extraJsonLd = [breadcrumbJsonLd([
+  { name: t.nav.home, path: '/' },
+  { name: 'خدماتنا', path },
+], 'ar')];
+---
+<Base lang="ar" t={t} active="services" path={path} title={title} description={description} extraJsonLd={extraJsonLd}>
+  <main>
+    <section class="hero" style="padding:3.5rem 0">
+      <div class="container">
+        <Breadcrumb items={[
+          { label: t.nav.home, href: u('/') },
+          { label: 'خدماتنا' },
+        ]} />
+        <span class="hero-badge"><Icons name="truck" /> خدمة متوفرة على مدار الساعة — 24/7</span>
+        <h1>خدمات نقل العفش المتكاملة</h1>
+        <p class="sub">اختر الخدمة التي تناسب نقلك: نقل الاثاث، الكراتين والتغليف، أو تحديد مركبة النقل المناسبة.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={SITE.phoneTel}><Icons name="phone" /> اتصل بنا الآن</a>
+          <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><Icons name="whatsapp" /> راسلنا واتساب</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">خدماتنا</span>
+          <h2>صفحات خدمة مفصلة لكل احتياج</h2>
+          <p>كل خدمة لها شرح واضح للخطوات ونطاق العمل والأسئلة الشائعة قبل الحجز.</p>
+        </div>
+        <div class="grid grid-3">
+          {services.map((s) => (
+            <a class="card" href={u(`/services/${s.slug}/`)} style="text-decoration:none;color:inherit">
+              <div class="icon"><Icons name="box" /></div>
+              <h3>{s.copy.h1}</h3>
+              <p>{s.copy.sub}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container" style="max-width:52rem">
+        <div class="section-head">
+          <span class="eyebrow">خدمات إضافية</span>
+          <h2>ما نقدمه داخل كل نقلة</h2>
+        </div>
+        <p style="color:var(--muted)">
+          بجانب صفحات الخدمة أعلاه، نقدم تغليفاً احترافياً، فك وتركيب الأثاث، تخزين الأغراض، رفع الأثاث الثقيل بالكرين، والنقل المحلي وبين المدن والدولي. إذا لم تكن متأكداً من الخدمة المناسبة، راسلنا واتساب بوصف مختصر وسنرشح لك الخطة الأنسب.
+        </p>
+        <p style="text-align:center;margin-top:1.4rem">
+          <a class="btn btn-navy" href={u('/moving-to/')}>جميع مسارات النقل</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>

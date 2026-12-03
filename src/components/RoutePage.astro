@@ -1,8 +1,10 @@
 ---
 import { SITE } from '../data';
 import type { UI, Lang } from '../i18n';
-import { DESTINATIONS, type Dest, type RouteCopy } from '../lib/destinations';
+import { DESTINATIONS, destBySlug, type Dest, type RouteCopy } from '../lib/destinations';
+import type { CityProfile, CityLangContent } from '../lib/cityContent';
 import Icons from './Icons.astro';
+import Breadcrumb from './Breadcrumb.astro';
 import { u } from '../lib/url';
 
 interface Props {
@@ -11,25 +13,51 @@ interface Props {
   dest: Dest;
   copy: RouteCopy;
   path: string; // e.g. '/moving-to/riyadh/'
+  city?: { profile: CityProfile; content: CityLangContent } | null;
 }
-const { lang, t, dest, copy, path } = Astro.props;
+const { lang, t, dest, copy, path, city = null } = Astro.props;
 const isAr = lang === 'ar';
 const others = DESTINATIONS.filter((d) => d.slug !== dest.slug);
 const hubPath = u(isAr ? '/moving-to/' : '/en/moving-to/');
 const otherPath = (s: string) => u(`${isAr ? '' : '/en'}/moving-to/${s}/`);
 const homeHref = u(isAr ? '/' : '/en/');
 const name = isAr ? dest.nameAr : dest.nameEn;
+const pc = city?.content ?? null;
+const routeLinks = pc
+  ? pc.routes.map((s) => destBySlug(s)).filter(Boolean)
+  : [];
+const serviceHref = city ? u(`${isAr ? '' : '/en'}/services/${city.profile.serviceSlug}/`) : '';
+const serviceLabel = isAr ? 'صفحة الخدمة' : 'Service page';
+
+const steps = isAr
+  ? [
+      'تواصل معنا بوصف مختصر للشحنة: عدد الغرف، الأثاث الكبير، والموقعان.',
+      'نراجع التفاصيل ونرسل عرض سعر ومواعيد مناسبة خلال وقت قصير.',
+      'يوم النقل: يصل الفريق للتغليف والتحميل في الموعد المتفق عليه.',
+      'ننقل الشحنة ونسلّمها في الوجهة، مع الفك والتركيب عند الطلب.',
+    ]
+  : [
+      'Contact us with a short description: rooms, large furniture and both locations.',
+      'We review the details and send a quote and suitable times shortly.',
+      'Moving day: the crew arrives for packing and loading at the agreed time.',
+      'We transport and deliver the shipment, with dismantling and assembly on request.',
+    ];
+
+const stepsTitle = isAr ? 'كيف تتم عملية النقل' : 'How the move works';
+const districtsTitle = isAr ? 'الأحياء والمناطق التي نخدمها' : 'Districts and areas we serve';
+const localTitle = isAr ? 'ملاحظات محلية عن النقل' : 'Local moving notes';
+const pricingTitle = isAr ? 'عوامل تسعير النقل' : 'Pricing factors';
+const routesTitle = isAr ? 'مسارات النقل من المدينة' : 'Moving routes from this city';
+const whyTitle = isAr ? 'لماذا تختارنا' : 'Why choose us';
 ---
 
 <section class="hero" style="padding:3.5rem 0">
   <div class="container">
-    <nav class="breadcrumb" aria-label="breadcrumb" style="margin-bottom:1rem;font-size:0.9rem">
-      <a href={homeHref} style="color:#9db4e8">{t.nav.home}</a>
-      <span style="color:#9db4e8"> / </span>
-      <a href={hubPath} style="color:#9db4e8">{copy.hubLabel}</a>
-      <span style="color:#9db4e8"> / </span>
-      <span style="color:#fff">{name}</span>
-    </nav>
+    <Breadcrumb items={[
+      { label: t.nav.home, href: homeHref },
+      { label: copy.hubLabel, href: hubPath },
+      { label: name },
+    ]} />
     <span class="hero-badge"><Icons name="truck" /> {isAr ? 'خدمة متوفرة على مدار الساعة — 24/7' : 'Available 24/7'}</span>
     <h1>{copy.h1}</h1>
     <p class="sub">{copy.sub}</p>
@@ -62,8 +90,112 @@ const name = isAr ? dest.nameAr : dest.nameEn;
         </div>
       ))}
     </div>
+    {city && (
+      <p style="text-align:center;margin-top:1.6rem">
+        <a class="btn btn-navy" href={serviceHref}>{serviceLabel} ←</a>
+      </p>
+    )}
   </div>
 </section>
+
+{pc && (
+  <>
+    <section>
+      <div class="container" style="max-width:52rem">
+        <div class="section-head" style="text-align:start;margin-bottom:1.6rem">
+          <span class="eyebrow">{isAr ? 'التغطية' : 'Coverage'}</span>
+          <h2 style="color:var(--navy)">{districtsTitle}</h2>
+        </div>
+        <div class="chip-grid">
+          {pc.districts.map((d) => <span class="chip">{d}</span>)}
+        </div>
+        <p style="color:var(--muted);margin-top:1rem">{pc.districtsNote}</p>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container" style="max-width:56rem">
+        <div class="section-head" style="text-align:start;margin-bottom:1.6rem">
+          <span class="eyebrow">{isAr ? 'محلياً' : 'Local'}</span>
+          <h2 style="color:var(--navy)">{localTitle}</h2>
+        </div>
+        {pc.local.map((p) => <p style="color:var(--muted)">{p}</p>)}
+      </div>
+    </section>
+
+    <section>
+      <div class="container" style="max-width:56rem">
+        <div class="section-head" style="text-align:start;margin-bottom:1.6rem">
+          <span class="eyebrow">{isAr ? 'الخطوات' : 'Steps'}</span>
+          <h2 style="color:var(--navy)">{stepsTitle}</h2>
+        </div>
+        <ol style="color:var(--muted);padding-inline-start:1.4rem">
+          {steps.map((s) => <li style="margin-bottom:0.7rem">{s}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    {pc.furniture && (
+      <section class="section-alt">
+        <div class="container" style="max-width:56rem">
+          <div class="section-head" style="text-align:start;margin-bottom:1.6rem">
+            <span class="eyebrow">{isAr ? 'أثاث' : 'Furniture'}</span>
+            <h2 style="color:var(--navy)">{pc.furniture.h2}</h2>
+          </div>
+          {pc.furniture.body.map((p) => <p style="color:var(--muted)">{p}</p>)}
+          {pc.furniture.faq.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section>
+      <div class="container" style="max-width:56rem">
+        <div class="section-head" style="text-align:start;margin-bottom:1.6rem">
+          <span class="eyebrow">{isAr ? 'السعر' : 'Pricing'}</span>
+          <h2 style="color:var(--navy)">{pricingTitle}</h2>
+        </div>
+        <ul style="color:var(--muted);padding-inline-start:1.2rem">
+          {pc.pricing.map((p) => <li style="margin-bottom:0.5rem">{p}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:1rem">
+          {isAr
+            ? 'لا ننشر أسعاراً ثابتة لأن كل نقلة مختلفة. أرسل لنا وصفاً للشحنة وسنرد بعرض سعر مجاني واضح.'
+            : 'We do not publish fixed prices because every move is different. Send us a description and we will reply with a free, clear quote.'}
+        </p>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{isAr ? 'وجهات' : 'Destinations'}</span>
+          <h2 style="color:var(--navy)">{routesTitle}</h2>
+        </div>
+        <div class="chip-grid">
+          {routeLinks.map((d) => <a class="chip" href={otherPath(d.slug)} style="text-decoration:none">{isAr ? d.nameAr : d.nameEn}</a>)}
+          <a class="chip" href={serviceHref} style="text-decoration:none">{serviceLabel}</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container" style="max-width:56rem">
+        <div class="section-head" style="text-align:start;margin-bottom:1.6rem">
+          <span class="eyebrow">{isAr ? 'لماذا نحن' : 'Why us'}</span>
+          <h2 style="color:var(--navy)">{whyTitle}</h2>
+        </div>
+        <ul style="color:var(--muted);padding-inline-start:1.2rem">
+          {pc.why.map((w) => <li style="margin-bottom:0.5rem">{w}</li>)}
+        </ul>
+      </div>
+    </section>
+  </>
+)}
 
 <section id="faq">
   <div class="container" style="max-width:52rem">

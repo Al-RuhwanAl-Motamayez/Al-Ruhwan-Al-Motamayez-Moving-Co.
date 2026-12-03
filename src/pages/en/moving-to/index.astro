@@ -12,8 +12,20 @@ const countries = DESTINATIONS.filter((d) => d.kind === 'country');
 const path = '/moving-to/';
 const base = SITE.domain.replace(/\/$/, '');
 
-const title = 'Furniture Moving from Dammam to All Cities & Countries | Al-Ruhwan Al-Motamayez';
-const description = 'Furniture moving from Dammam to all Saudi cities — Riyadh, Jeddah, Makkah, Madinah and more — and to Gulf states and Jordan. Packing, transport, assembly. Call 055 246 6534.';
+const title = 'Furniture Moving to All Saudi Cities | Al-Ruhwan';
+const description = 'Moving companies by city: furniture moving from Dammam to Riyadh, Jeddah, Makkah and all Saudi cities, plus Gulf states and Jordan. Free quote.';
+
+const featured = [
+  { slug: 'dammam', name: 'Dammam', desc: 'Our headquarters — daily coverage of all Eastern Province districts and intercity moves.' },
+  { slug: 'khobar', name: 'Khobar', desc: 'Daily moves between Khobar, Dammam and Dhahran for apartments, villas and offices.' },
+  { slug: 'qatif', name: 'Qatif', desc: 'Fast service for Qatif, Safwa and Saihat with moves to Jubail.' },
+  { slug: 'jubail', name: 'Jubail', desc: 'Moving for residential and industrial areas and companies in Jubail.' },
+  { slug: 'al-ahsa', name: 'Al-Ahsa', desc: 'Coverage for Hofuf, Al-Mubarraz and nearby cities in the oasis region.' },
+  { slug: 'yanbu', name: 'Yanbu', desc: 'Moves between the industrial city and residential districts in Yanbu.' },
+  { slug: 'riyadh', name: 'Riyadh', desc: 'Daily routes between Riyadh and the main cities of the Kingdom.' },
+  { slug: 'jeddah', name: 'Jeddah', desc: 'Coverage of north and south Jeddah and moves to Makkah and Madinah.' },
+  { slug: 'makkah', name: 'Makkah', desc: 'Professional moving inside Makkah connected to Jeddah and Taif.' },
+];
 
 const extraJsonLd = [{
   '@context': 'https://schema.org',
@@ -42,10 +54,19 @@ const extraJsonLd = [{
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Local — Saudi Arabia</span>
-          <h2>Moving to Saudi Cities</h2>
+          <h2>Moving companies by city</h2>
+          <p>Compare our services in each city — every page explains coverage, services and FAQs for its city.</p>
         </div>
-        <div class="chip-grid">
-          {cities.map((d) => <a class="chip" href={u(`/en/moving-to/${d.slug}/`)}>{d.nameEn}</a>)}
+        <div class="grid grid-3">
+          {featured.map((c) => (
+            <a class="card" href={u(`/en/moving-to/${c.slug}/`)} style="text-decoration:none;color:inherit">
+              <h3>{c.name}</h3>
+              <p>{c.desc}</p>
+            </a>
+          ))}
+        </div>
+        <div class="chip-grid" style="margin-top:1.6rem">
+          {cities.filter((d) => !featured.some((f) => f.slug === d.slug)).map((d) => <a class="chip" href={u(`/en/moving-to/${d.slug}/`)}>{d.nameEn}</a>)}
         </div>
       </div>
     </section>

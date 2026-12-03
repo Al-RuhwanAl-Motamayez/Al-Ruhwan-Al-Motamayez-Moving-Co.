@@ -1,11 +1,14 @@
 ---
-import { LOCAL_CITIES_EN, LOCAL_CITIES_AR, INTL_COUNTRIES_EN, INTL_COUNTRIES_AR } from '../data';
 import type { UI, Lang } from '../i18n';
+import { DESTINATIONS } from '../lib/destinations';
+import { u } from '../lib/url';
 interface Props { t: UI; lang: Lang }
 const { t, lang } = Astro.props;
 const isAr = lang === 'ar';
-const localCities = isAr ? LOCAL_CITIES_AR : LOCAL_CITIES_EN;
-const intlCountries = isAr ? INTL_COUNTRIES_AR : INTL_COUNTRIES_EN;
+const cities = DESTINATIONS.filter((d) => d.kind === 'city');
+const countries = DESTINATIONS.filter((d) => d.kind === 'country');
+const routePath = (slug: string) => u(`${isAr ? '' : '/en'}/moving-to/${slug}/`);
+const name = (d: (typeof DESTINATIONS)[number]) => isAr ? d.nameAr : d.nameEn;
 ---
 <section id="areas">
   <div class="container">
@@ -20,13 +23,13 @@ const intlCountries = isAr ? INTL_COUNTRIES_AR : INTL_COUNTRIES_EN;
     </div>
     <div data-panel="local">
       <div class="chip-grid">
-        {localCities.map((c) => <span class="chip">{c}</span>)}
+        {cities.map((d) => <a class="chip" href={routePath(d.slug)}>{name(d)}</a>)}
       </div>
       <p class="areas-note">{t.areas.localNote}</p>
     </div>
     <div data-panel="intl" hidden>
       <div class="chip-grid">
-        {intlCountries.map((c) => <span class="chip">{c}</span>)}
+        {countries.map((d) => <a class="chip" href={routePath(d.slug)}>{name(d)}</a>)}
       </div>
       <p class="areas-note">{t.areas.intlNote}</p>
     </div>

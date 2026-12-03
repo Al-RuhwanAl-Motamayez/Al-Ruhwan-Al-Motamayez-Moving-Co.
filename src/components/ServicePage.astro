@@ -1,0 +1,104 @@
+---
+import { SITE } from '../data';
+import type { UI, Lang } from '../i18n';
+import type { ServiceCopy } from '../lib/serviceContent';
+import Icons from './Icons.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import { u } from '../lib/url';
+
+interface Props {
+  lang: Lang;
+  t: UI;
+  copy: ServiceCopy;
+  path: string;
+}
+const { lang, t, copy, path } = Astro.props;
+const isAr = lang === 'ar';
+const homeHref = u(isAr ? '/' : '/en/');
+const servicesHref = u(isAr ? '/services/' : '/en/services/');
+const relatedHref = (p: string) => u(isAr ? p : `/en${p}`);
+const serviceName = isAr ? 'خدماتنا' : 'Our Services';
+---
+
+<section class="hero" style="padding:3.5rem 0">
+  <div class="container">
+    <Breadcrumb items={[
+      { label: t.nav.home, href: homeHref },
+      { label: serviceName, href: servicesHref },
+      { label: copy.h1 },
+    ]} />
+    <span class="hero-badge"><Icons name="truck" /> {isAr ? 'خدمة متوفرة على مدار الساعة — 24/7' : 'Available 24/7'}</span>
+    <h1>{copy.h1}</h1>
+    <p class="sub">{copy.sub}</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href={SITE.phoneTel}><Icons name="phone" /> {isAr ? 'اتصل بنا الآن' : 'Call Us Now'}</a>
+      <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><Icons name="whatsapp" /> {isAr ? 'راسلنا واتساب' : 'Chat on WhatsApp'}</a>
+      <a class="btn btn-outline" href="#contact" style="color:#fff;border-color:#fff">{copy.cta}</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="max-width:52rem">
+    {copy.intro.map((p) => <p style="color:var(--muted);font-size:1.05rem">{p}</p>)}
+  </div>
+</section>
+
+{copy.sections.map((section, idx) => (
+  <section class:list={[{ 'section-alt': idx % 2 === 1 }]}>
+    <div class="container" style="max-width:56rem">
+      <div class="section-head" style="text-align:start;margin-bottom:1.6rem">
+        <span class="eyebrow">{isAr ? 'التفاصيل' : 'Details'}</span>
+        <h2 style="color:var(--navy)">{section.h2}</h2>
+      </div>
+      {section.body.map((p) => <p style="color:var(--muted)">{p}</p>)}
+      {section.list && (
+        <ul style="color:var(--muted);padding-inline-start:1.2rem">
+          {section.list.map((item) => <li style="margin-bottom:0.4rem">{item}</li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+))}
+
+<section id="faq">
+  <div class="container" style="max-width:52rem">
+    <div class="section-head">
+      <span class="eyebrow">{t.faq.eyebrow}</span>
+      <h2>{isAr ? `أسئلة شائعة — ${copy.h1}` : `FAQ — ${copy.h1}`}</h2>
+    </div>
+    {copy.faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{isAr ? 'روابط مهمة' : 'Related links'}</span>
+      <h2 style="color:var(--navy)">{isAr ? 'صفحات ذات صلة' : 'Related pages'}</h2>
+    </div>
+    <div class="chip-grid">
+      {copy.related.map((r) => <a class="chip" href={relatedHref(r.path)}>{r.label}</a>)}
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container" style="text-align:center">
+    <h2 style="color:var(--navy);margin:0 0 0.8rem">{copy.cta}</h2>
+    <p style="color:var(--muted);max-width:36rem;margin:0 auto 1.6rem">
+      {isAr
+        ? 'اتصل بنا أو راسلنا واتساب وسنرسل عرض سعر مجاني واضح قبل أي التزام.'
+        : 'Call or WhatsApp us and we will send a free, clear quote before any commitment.'}
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href={SITE.phoneTel}><Icons name="phone" /> {SITE.phoneDisplay}</a>
+      <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><Icons name="whatsapp" /> WhatsApp</a>
+    </div>
+  </div>
+</section>

@@ -6,11 +6,11 @@ import { u } from '../lib/url';
 interface Props { t: UI; lang: Lang }
 const { t, lang } = Astro.props;
 const imgs = [
-  { src: u('/images/hero-1.jpeg'), alt: '', wide: true },
-  { src: u('/images/hero-2.jpeg'), alt: '', wide: false },
-  { src: u('/images/hero-3.jpeg'), alt: '', wide: false },
-  { src: u('/images/hero-4.jpeg'), alt: '', wide: false },
-  { src: u('/images/hero-5.jpeg'), alt: '', wide: false },
+  { src: u('/images/hero-1.webp'), alt: '', wide: true },
+  { src: u('/images/hero-2.webp'), alt: '', wide: false },
+  { src: u('/images/hero-3.webp'), alt: '', wide: false },
+  { src: u('/images/hero-4.webp'), alt: '', wide: false },
+  { src: u('/images/hero-5.webp'), alt: '', wide: false },
 ];
 ---
 <section class="section-alt" id="about">
@@ -25,7 +25,7 @@ const imgs = [
     </div>
     <div class="about-gallery">
       {imgs.map((img) => (
-        <img src={img.src} alt={t.about.galleryAlt} loading="lazy" class:list={[{ wide: img.wide }]} />
+        <img src={img.src} alt={t.about.galleryAlt} title={t.about.galleryAlt} width="800" height="600" loading="lazy" class:list={[{ wide: img.wide }]} />
       ))}
     </div>
   </div>

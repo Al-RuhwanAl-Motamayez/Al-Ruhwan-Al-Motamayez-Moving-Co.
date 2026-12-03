@@ -1,0 +1,32 @@
+---
+import type { Lang } from '../i18n';
+import { servicePages } from '../lib/serviceContent';
+import { u } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isAr = lang === 'ar';
+const items = Object.values(servicePages).map((s) => ({ slug: s[lang].slug, copy: s[lang] }));
+const contactPath = u(isAr ? '/contact/' : '/en/contact/');
+const servicesPath = u(isAr ? '/services/' : '/en/services/');
+---
+<section class="section-alt" id="service-pages">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{isAr ? 'خدمات مفصلة' : 'Detailed services'}</span>
+      <h2>{isAr ? 'صفحات خدمة لكل احتياج' : 'A service page for every need'}</h2>
+      <p>{isAr ? 'تصفح شرح كل خدمة قبل الحجز: النطاق، الخطوات، والأسئلة الشائعة.' : 'Review what each service includes before booking: scope, steps and FAQs.'}</p>
+    </div>
+    <div class="grid grid-3">
+      {items.map((s) => (
+        <a class="card" href={u(`${isAr ? '' : '/en'}/services/${s.slug}/`)} style="text-decoration:none;color:inherit">
+          <h3>{s.copy.h1}</h3>
+          <p>{s.copy.sub}</p>
+        </a>
+      ))}
+    </div>
+    <p style="text-align:center;margin-top:1.6rem">
+      <a class="btn btn-navy" href={servicesPath}>{isAr ? 'جميع الخدمات' : 'All services'}</a>
+      <a class="btn btn-outline" href={contactPath} style="margin-inline-start:0.8rem">{isAr ? 'اتصل بنا' : 'Contact us'}</a>
+    </p>
+  </div>
+</section>

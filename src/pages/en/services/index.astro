@@ -1,0 +1,74 @@
+---
+import { ui } from '../../../i18n';
+import { SITE } from '../../../data';
+import Base from '../../../components/Base.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Icons from '../../../components/Icons.astro';
+import { servicePages } from '../../../lib/serviceContent';
+import { breadcrumbJsonLd } from '../../../lib/schema';
+import { u } from '../../../lib/url';
+
+const t = ui.en;
+const path = '/services/';
+const title = 'Furniture Moving Services | Packing, Trucks & Assembly';
+const description = 'Furniture moving services in Dammam: furniture moving, packing boxes, moving trucks, disassembly, storage and crane lifting. Get a free quote 24/7.';
+
+const services = Object.values(servicePages).map((s) => ({ slug: s.en.slug, copy: s.en }));
+const extraJsonLd = [breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Services', path },
+], 'en')];
+---
+<Base lang="en" t={t} active="services" path={path} title={title} description={description} extraJsonLd={extraJsonLd}>
+  <main>
+    <section class="hero" style="padding:3.5rem 0">
+      <div class="container">
+        <Breadcrumb items={[
+          { label: 'Home', href: u('/en/') },
+          { label: 'Services' },
+        ]} />
+        <span class="hero-badge"><Icons name="truck" /> Available 24/7 — around the clock</span>
+        <h1>Complete furniture moving services</h1>
+        <p class="sub">Choose the service that fits your move: furniture moving, crates and packing, or selecting the right moving vehicle.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={SITE.phoneTel}><Icons name="phone" /> Call Us Now</a>
+          <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><Icons name="whatsapp" /> Chat on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Our Services</span>
+          <h2>Detailed service pages for every need</h2>
+          <p>Each service has a clear explanation of steps, scope and frequently asked questions before booking.</p>
+        </div>
+        <div class="grid grid-3">
+          {services.map((s) => (
+            <a class="card" href={u(`/en/services/${s.slug}/`)} style="text-decoration:none;color:inherit">
+              <div class="icon"><Icons name="box" /></div>
+              <h3>{s.copy.h1}</h3>
+              <p>{s.copy.sub}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container" style="max-width:52rem">
+        <div class="section-head">
+          <span class="eyebrow">Additional services</span>
+          <h2>What we include in every move</h2>
+        </div>
+        <p style="color:var(--muted)">
+          Alongside the service pages above, we provide professional packing, furniture disassembly and assembly, storage, crane lifting for heavy items, and local, intercity and international moves. If you are not sure which service fits, message us on WhatsApp with a short description and we will recommend the best plan.
+        </p>
+        <p style="text-align:center;margin-top:1.4rem">
+          <a class="btn btn-navy" href={u('/en/moving-to/')}>All moving routes</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>

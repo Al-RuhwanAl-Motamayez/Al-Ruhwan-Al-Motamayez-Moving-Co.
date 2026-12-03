@@ -1,0 +1,40 @@
+---
+import { ui } from '../../../i18n';
+import { SITE } from '../../../data';
+import Base from '../../../components/Base.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Icons from '../../../components/Icons.astro';
+import Contact from '../../../components/Contact.astro';
+import { breadcrumbJsonLd } from '../../../lib/schema';
+import { u } from '../../../lib/url';
+
+const t = ui.en;
+const path = '/contact/';
+const title = 'Moving Company Phone Numbers | Call & WhatsApp 24/7';
+const description = 'Furniture moving contact numbers for direct calls and WhatsApp 24/7, Dammam office address, and a fast quote request form.';
+
+const extraJsonLd = [breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path },
+], 'en')];
+---
+<Base lang="en" t={t} active="contact" path={path} title={title} description={description} extraJsonLd={extraJsonLd}>
+  <main>
+    <section class="hero" style="padding:3.5rem 0">
+      <div class="container">
+        <Breadcrumb items={[
+          { label: 'Home', href: u('/en/') },
+          { label: 'Contact' },
+        ]} />
+        <span class="hero-badge"><Icons name="clock" /> Available 24/7 — around the clock</span>
+        <h1>Moving company phone numbers and direct contact</h1>
+        <p class="sub">For calls, WhatsApp or a quote request, use the unified number below. The same number serves all Saudi cities and the Gulf states and Jordan.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={SITE.phoneTel}><Icons name="phone" /> {SITE.phoneDisplay}</a>
+          <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><Icons name="whatsapp" /> WhatsApp</a>
+        </div>
+      </div>
+    </section>
+    <Contact t={t} lang="en" />
+  </main>
+</Base>

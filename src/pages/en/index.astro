@@ -9,25 +9,57 @@ import HowItWorks from '../../components/HowItWorks.astro';
 import About from '../../components/About.astro';
 import FAQ from '../../components/FAQ.astro';
 import Contact from '../../components/Contact.astro';
+import ServiceLinks from '../../components/ServiceLinks.astro';
 import { DESTINATIONS } from '../../lib/destinations';
+import { websiteJsonLd } from '../../lib/schema';
 import { u } from '../../lib/url';
 
 const t = ui.en;
-const popularSlugs = ['riyadh', 'jeddah', 'makkah', 'madinah', 'khobar', 'jubail', 'uae', 'qatar'];
+const popularSlugs = ['dammam', 'khobar', 'qatif', 'jubail', 'al-ahsa', 'yanbu', 'riyadh', 'jeddah', 'makkah'];
 const popular = popularSlugs.map((s) => DESTINATIONS.find((d) => d.slug === s)!);
 ---
-<Base lang="en" t={t}>
+<Base lang="en" t={t} faqItems={t.faq.items} extraJsonLd={[websiteJsonLd('en')]}>
   <main>
     <Hero t={t} />
     <Services t={t} />
+    <ServiceLinks lang="en" />
+    <section class="section-alt">
+      <div class="container" style="max-width:56rem">
+        <div class="section-head" style="text-align:start;margin-bottom:1.6rem">
+          <span class="eyebrow">About the company</span>
+          <h2 style="color:var(--navy)">A furniture moving company in Dammam serving the Kingdom and the Gulf</h2>
+        </div>
+        <p style="color:var(--muted)">
+          Al-Ruhwan Al-Motamayez is a furniture moving company based in Dammam, working around the clock to move furniture, homes and offices inside Saudi Arabia and across the Gulf states and Jordan. Whether you need a move within the same neighborhood or between distant cities, our team covers the shipment with packing, loading, transport and delivery on one clear schedule.
+        </p>
+        <p style="color:var(--muted)">
+          We are a furniture moving company that handles every type of shipment: apartments from one bedroom to full villas, company offices, retail shops, and old-house furniture that needs dismantling and reassembly. We review the shipment size before the appointment and suggest the right vehicle and crew so you do not pay for more than you need.
+        </p>
+        <p style="color:var(--muted)">
+          One of our strengths is fast response: call or WhatsApp us a short description of your request and we will reply with a free quote in a short time. We work in Dammam, Khobar, Jubail, Al-Ahsa, Riyadh, Jeddah and Makkah, and we also move to Qatar, the UAE, Kuwait, Bahrain, Oman and Jordan.
+        </p>
+        <p style="color:var(--muted)">
+          If your move includes valuable furniture, large appliances or a high building without an elevator, tell us in advance. This helps us bring the right labor and tools such as a crane or manual lifting, and complete the job safely without scratches or delays.
+        </p>
+        <p style="color:var(--muted)">
+          We also provide complementary services for every move: storage for furniture and belongings in safe warehouses, crane lifting for heavy items, and office moves with plans to minimize downtime. If you are not sure which service suits you, WhatsApp us a short description and we will recommend the best plan with no commitment.
+        </p>
+        <p style="color:var(--muted)">
+          Our trust is built on years of daily moving across the Eastern Province and main cities. Every move follows the same standards: organized packing, safe loading, and clear updates before each stage so you always know exactly where your shipment is.
+        </p>
+        <p style="color:var(--muted)">
+          Whether you are moving to a new apartment in the same city, a house in another city, or a neighboring country, our team handles your request with the same professionalism. We cover all main Saudi cities and also move to Gulf states and Jordan according to availability.
+        </p>
+      </div>
+    </section>
     <WhyUs t={t} />
     <Areas t={t} lang="en" />
     <section>
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">{t.nav.routes}</span>
-          <h2>Furniture Moving to Top Destinations</h2>
-          <p>Dedicated pages for every city and country — services, coverage and FAQs.</p>
+          <h2>Furniture Moving to Key Saudi Cities</h2>
+          <p>Dedicated pages for top-demand cities — services, coverage and FAQs.</p>
         </div>
         <div class="chip-grid">
           {popular.map((d) => <a class="chip" href={u(`/en/moving-to/${d.slug}/`)}>{d.nameEn}</a>)}

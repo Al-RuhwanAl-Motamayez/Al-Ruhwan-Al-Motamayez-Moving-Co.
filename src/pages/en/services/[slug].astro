@@ -1,0 +1,30 @@
+---
+import { ui } from '../../../i18n';
+import Base from '../../../components/Base.astro';
+import ServicePage from '../../../components/ServicePage.astro';
+import { getServiceCopy, servicePages } from '../../../lib/serviceContent';
+import { breadcrumbJsonLd, serviceJsonLd } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return Object.keys(servicePages).map((slug) => ({ params: { slug }, props: { slug } }));
+}
+
+const { slug } = Astro.props;
+const t = ui.en;
+const copy = getServiceCopy(slug, 'en')!;
+const path = `/services/${slug}/`;
+
+const extraJsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services/' },
+    { name: copy.h1, path },
+  ], 'en'),
+  serviceJsonLd({ name: copy.h1, description: copy.description, path, lang: 'en' }),
+];
+---
+<Base lang="en" t={t} active="services" path={path} title={copy.title} description={copy.description} faqItems={copy.faqs} extraJsonLd={extraJsonLd}>
+  <main>
+    <ServicePage lang="en" t={t} copy={copy} path={path} />
+  </main>
+</Base>

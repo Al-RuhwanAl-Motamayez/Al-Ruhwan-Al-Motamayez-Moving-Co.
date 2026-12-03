@@ -1,0 +1,40 @@
+---
+import { ui } from '../../i18n';
+import { SITE } from '../../data';
+import Base from '../../components/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Icons from '../../components/Icons.astro';
+import Contact from '../../components/Contact.astro';
+import { breadcrumbJsonLd } from '../../lib/schema';
+import { u } from '../../lib/url';
+
+const t = ui.ar;
+const path = '/contact/';
+const title = 'ارقام نقل عفش | اتصل وواتساب 24/7';
+const description = 'ارقام نقل عفش للتواصل المباشر: اتصال وهاتف واتساب على مدار الساعة، عنوان المقر في الدمام، ونموذج طلب عرض سعر سريع.';
+
+const extraJsonLd = [breadcrumbJsonLd([
+  { name: t.nav.home, path: '/' },
+  { name: 'اتصل بنا', path },
+], 'ar')];
+---
+<Base lang="ar" t={t} active="contact" path={path} title={title} description={description} extraJsonLd={extraJsonLd}>
+  <main>
+    <section class="hero" style="padding:3.5rem 0">
+      <div class="container">
+        <Breadcrumb items={[
+          { label: t.nav.home, href: u('/') },
+          { label: 'اتصل بنا' },
+        ]} />
+        <span class="hero-badge"><Icons name="clock" /> خدمة متوفرة على مدار الساعة — 24/7</span>
+        <h1>ارقام نقل عفش والتواصل المباشر</h1>
+        <p class="sub">للاتصال أو واتساب أو إرسال طلب عرض سعر، استخدم الرقم الموحد أدناه. نفس الرقم يخدم جميع مدن السعودية ودول الخليج والأردن.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={SITE.phoneTel}><Icons name="phone" /> {SITE.phoneDisplay}</a>
+          <a class="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noopener"><Icons name="whatsapp" /> واتساب</a>
+        </div>
+      </div>
+    </section>
+    <Contact t={t} lang="ar" />
+  </main>
+</Base>
